@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenLand | Agriculture 5.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent-green: #65a30d;
+            --text-main: #2d3748;
+            --white: #ffffff;
+            --primary-orange: #ff7e5f;
+            --button-gradient: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: url("{% static 'images/green1.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-main);
+        }
+
+        /* Nav */
+        nav {
+            height: 90px;
+            padding: 0 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand span { color: var(--accent-green); }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        /* Hero Section - Card stays in middle, content starts at left */
+        .hero-section {
+            min-height: calc(100vh - 90px);
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* Keeps the card in the middle of the screen */
+        }
+
+        .hero-text {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 60px;
+            border-radius: 40px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-width: 800px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+            
+            /* Change from center to left alignment */
+            text-align: left; 
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start; 
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 25px;
+            font-weight: 800;
+            color: #111;
+        }
+
+        .hero-text h1 em {
+            font-style: normal;
+            color: var(--accent-green);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #1a202c;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        .cta-btn {
+            background: var(--button-gradient);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 15px 30px rgba(255, 126, 95, 0.3);
+            transition: 0.4s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(255, 126, 95, 0.5);
+        }
+
+        /* Features Wrapper */
+        .features-wrapper {
+            padding: 100px 8%;
+            background: transparent;
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 50px 35px;
+            border-radius: 35px;
+            text-align: left; /* Aligned features to the left too for consistency */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .icon-box {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #1a202c;
+        }
+
+        .feature-card p {
+            color: #2d3748;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .hero-text { padding: 40px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="brand">Green<span>Land</span></div>
+        <ul class="nav-links">
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'BuyerLogin' %}">Buy Land</a></li>
+            <li><a href="{% url 'SellerLogin' %}">Sell Land</a></li>
+            <li><a href="{% url 'Register' %}" style="color: var(--primary-orange);">Register</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-text">
+               <h1 style="color: black;">
+    Where Land <em style="color: black;">Meets  Trust and Technology. </em>
+   
+</h1>
+                <p>Smart verification. Secure transactions. Future-ready land registry.</p>
+                <a href="{% url 'Register' %}" class="cta-btn">Start Registration</a>
+            </div>
+        </section>
+
+        <div class="features-wrapper">
+            <section class="features-container">
+                <div class="feature-card">
+                    <span class="icon-box">🛡️</span>
+                    <h3>Certified Data</h3>
+                    <p>Every acre is double-checked by AI and satellite imaging for total peace of mind.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon-box">⚡</span>
+                    <h3>Fast Transfer</h3>
+                    <p>What used to take months now takes days. Speed meets security.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon-box">💎</span>
+                    <h3>Pure Trust</h3>
+                    <p>Built on the foundation of honesty and modern digital ledgers.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenLand | Request Land</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Increased opacity slightly for better glass definition */
+            --glass-bg: rgba(255, 255, 255, 0.25); 
+            --accent-green: #65a30d;
+            --text-dark: #1e293b;
+            --border-light: rgba(255, 255, 255, 0.4);
+            --button-gradient: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            /* Using a linear gradient overlay ensures the blur "pops" more effectively */
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), 
+                        url("{% static 'images/green1.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .brand { font-size: 1.5rem; font-weight: 800; color: var(--text-dark); text-decoration: none; letter-spacing: -1px; }
+        .brand span { color: var(--accent-green); }
+
+        .nav-buttons { display: flex; gap: 1rem; list-style: none; }
+
+        .nav-btn {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: 0.3s;
+        }
+
+        .nav-btn.active { background: var(--button-gradient); color: white; border: none; }
+
+        .page-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* Fixed Card Blur */
+        .main-card {
+            background: var(--glass-bg);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            /* This makes the background behind the card blurry */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-light);
+            padding: 45px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h2 {
+            font-size: 1.8rem;
+            color: #000;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #111;
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .upload-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        /* Improved Input Background for better contrast on glass */
+        .file-input {
+            width: 100%;
+            padding: 25px 15px;
+            border: 2px dashed rgba(0,0,0,0.3);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .file-input:hover { 
+            border-color: var(--accent-green); 
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--button-gradient);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(255, 126, 95, 0.3);
+        }
+
+        .submit-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 15px 30px rgba(255, 126, 95, 0.5); 
+        }
+
+        .message-box {
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9); /* Opaque for readability */
+            border-radius: 12px;
+            border-left: 5px solid var(--accent-green);
+            color: #000;
+            font-weight: 700;
+        }
+
+        .data-info {
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #000;
+            font-weight: 800; /* High contrast text */
+        }
+
+        @media (max-width: 500px) {
+            .main-card { padding: 30px; }
+        }
+    </style>
+
+    <script>
+        function validate(){
+            var x = document.forms["f1"]["t1"].value;
+            if(x == ""){
+                alert("Please select the Raw Transaction Land Data file to upload.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="brand">Green<span>Land</span></a>
+        <ul class="nav-buttons">
+            <li><a href="{% url 'RequestLand' %}" class="nav-btn active">Request Land</a></li>
+            <li><a href="{% url 'ViewRequestStatus' %}" class="nav-btn">View Status</a></li>
+            <li><a href="{% url 'index' %}" class="nav-btn" style="color:#ef4444;">Logout</a></li>
+        </ul>
+    </header>
+
+    <div class="page-wrapper">
+        <div class="main-card">
+            <div class="form-header">
+                <h2>Land Request</h2>
+                <p>Upload your raw transaction data for AI and Blockchain verification.</p>
+            </div>
+
+            {% if data %}
+            <div class="message-box">
+                {{ data|safe }}
+            </div>
+            {% endif %}
+
+            <div class="data-info">
+                {{ data1|safe }}
+            </div>
+
+            <form name="f1" method="post" action="{% url 'RequestLandAction' %}" enctype="multipart/form-data" onsubmit="return validate()">
+                {% csrf_token %}
+                <div class="upload-group">
+                    <label>Upload Raw Land Transaction File</label>
+                    <input type="file" name="t1" class="file-input">
+                </div>
+                <button type="submit" class="submit-btn">Process Verification</button>
+            </form>
+
+            <div style="margin-top: 25px; text-align: center; font-size: 0.75rem; font-weight: 800; color: #000; text-transform: uppercase; letter-spacing: 1.5px;">
+                ✓ Industry 5.0 Secure Protocol
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

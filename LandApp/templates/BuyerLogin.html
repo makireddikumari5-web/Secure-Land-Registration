@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenLand | Buyer Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.25); 
+            --accent-green: #65a30d;
+            --text-dark: #1e293b;
+            --border-light: rgba(255, 255, 255, 0.4);
+            --button-gradient: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), 
+                        url("{% static 'images/green1.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- HEADER --- */
+        header {
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .brand { font-size: 1.5rem; font-weight: 800; color: var(--text-dark); text-decoration: none; letter-spacing: -1px; }
+        .brand span { color: var(--accent-green); }
+
+        .nav-buttons { display: flex; gap: 1rem; list-style: none; }
+        .nav-btn { text-decoration: none; padding: 10px 20px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; color: var(--text-dark); transition: 0.3s; }
+        .nav-btn.active { background: var(--button-gradient); color: white; }
+
+        /* --- INCREASED WIDTH LOGIN CARD --- */
+        .page-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .main-card {
+            background: var(--glass-bg);
+            width: 100%;
+            max-width: 600px; /* Increased from 450px */
+            border-radius: 35px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-light);
+            padding: 60px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .form-header { text-align: center; margin-bottom: 40px; }
+        .form-header h3 { font-size: 2.2rem; color: #000; font-weight: 800; }
+        .form-header p { color: #000; font-size: 1rem; font-weight: 600; margin-top: 5px; }
+
+        .input-group { margin-bottom: 25px; }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.1);
+            outline: none;
+            background: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .input-field:focus {
+            border-color: var(--accent-green);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(101, 163, 13, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            background: var(--button-gradient);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 15px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 10px 20px rgba(255, 126, 95, 0.3);
+        }
+
+        .login-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(255, 126, 95, 0.5); }
+
+        .footer-link {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #000;
+            font-weight: 600;
+        }
+
+        .footer-link a {
+            color: #e65c3c; /* Slightly darker orange for readability */
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        @media (max-width: 600px) {
+            .main-card { padding: 30px; }
+            .form-header h3 { font-size: 1.8rem; }
+        }
+    </style>
+
+    <script>
+        function validate(){
+            var u = document.f1.username.value;
+            var p = document.f1.password.value;
+            if(u == "" || p == ""){
+                alert("Please enter both Username and Password");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+    <header>
+        <a href="{% url 'index' %}" class="brand">Green<span>Land</span></a>
+        <ul class="nav-buttons">
+            <li><a href="{% url 'index' %}" class="nav-btn">Home</a></li>
+            <li><a href="{% url 'BuyerLogin' %}" class="nav-btn active">Buyer Login</a></li>
+            <li><a href="{% url 'SellerLogin' %}" class="nav-btn">Seller Login</a></li>
+            <li><a href="{% url 'Register' %}" class="nav-btn">Register</a></li>
+        </ul>
+    </header>
+
+    <div class="page-wrapper">
+        <div class="main-card">
+            <div class="form-header">
+                <h3>Buyer Login</h3>
+                <p>Welcome back! Please enter your details.</p>
+            </div>
+            
+            {% if data %}
+                <p style="color: #065f46; text-align: center; margin-bottom: 20px; font-size: 0.9rem; font-weight: 700; background: rgba(255, 255, 255, 0.9); padding: 12px; border-radius: 12px; border-left: 5px solid var(--accent-green);">
+                    {{ data }}
+                </p>
+            {% endif %}
+
+            <form name="f1" method="post" action="{% url 'BuyerLoginAction' %}" onsubmit="return validate()">
+                {% csrf_token %}
+                
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" name="username" class="input-field" placeholder="Enter your username">
+                </div>
+                
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" class="input-field" placeholder="Enter your password">
+                </div>
+
+                <button type="submit" class="login-btn">Secure Login</button>
+                
+                <div class="footer-link">
+                    New to GreenLand? <a href="{% url 'Register' %}">Create Account</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
