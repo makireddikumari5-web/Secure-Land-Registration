@@ -10,25 +10,23 @@ GreenLand is a web-based agriculture land management portal designed to make lan
 - **IPFS transaction references** – Displays an IPFS transaction hashcode with each request.
 - **Buyer request tracking** – Buyers can view submitted requests, dates, verification results, and seller decisions.
 - **Seller request management** – Sellers can review pending requests and accept or reject them.
-- **Web-based dashboard** – Dedicated buyer and seller views with a responsive, agriculture-themed interface.
+- **Web-based dashboard** – Dedicated buyer and seller views with an agriculture-themed interface.
 
 ## Technologies
 
-The following technologies are identifiable from the application shown in the demo. Confirm the exact packages and versions against the project files before publishing them as a definitive dependency list.
-
-- **Python / Django** – The application is demonstrated on a local Django-style development server (`127.0.0.1:8000`).
+- **Python / Django** – Web application and local development server.
 - **HTML, CSS and JavaScript** – Web interface and user interactions.
 - **CSV** – Input format shown for land transaction data.
-- **IPFS** – Transaction hash references are displayed in the portals.
-- **AI / machine learning** – Transaction status detection is presented as an AI-assisted feature.
+- **IPFS** – Transaction hash references.
+- **AI / machine learning** – Transaction status detection.
 
 ## How to Run
 
 1. **Clone the repository**
 
    ```bash
-   git clone <YOUR_REPOSITORY_URL>
-   cd <YOUR_PROJECT_FOLDER>
+   git clone https://github.com/makireddikumari5-web/Secure-Land-Registration.git
+   cd Secure-Land-Registration
    ```
 
 2. **Create and activate a virtual environment**
@@ -40,7 +38,7 @@ The following technologies are identifiable from the application shown in the de
    Windows:
 
    ```bash
-   venv\Scripts\activate
+   venv\\Scripts\\activate
    ```
 
    macOS / Linux:
@@ -51,13 +49,9 @@ The following technologies are identifiable from the application shown in the de
 
 3. **Install dependencies**
 
-   If the project includes a `requirements.txt` file:
-
    ```bash
    pip install -r requirements.txt
    ```
-
-   If it does not, install the dependencies listed by the project and its Django configuration.
 
 4. **Apply database migrations**
 
@@ -75,4 +69,12 @@ The following technologies are identifiable from the application shown in the de
 
    Visit [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser.
 
-> **Note:** These are standard Django run steps based on the local server shown in the demo. The video does not reveal the repository structure, exact dependency versions, database configuration, or setup for the AI/IPFS services. Update this section if your project uses additional configuration, environment variables, or separate services.
+> **Note:** These are standard Django run steps. Blockchain, IPFS, and AI services may need additional configuration depending on the project setup.
+
+## Project Demo Video
+
+▶ [Watch GreenLand Project Demo](https://youtu.be/sXs9UjDiqwU)
+
+## Author
+
+**Kumari Makireddi**
